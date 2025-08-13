@@ -1,0 +1,5 @@
+*.feature.cs
+.idea
+bin
+obj
+/Folder.DotSettings.user
