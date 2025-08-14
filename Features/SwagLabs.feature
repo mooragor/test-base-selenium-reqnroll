@@ -18,3 +18,10 @@ Swag Labs basic testing
 		Then I am on the login page
 		And I can see the error message "Epic sadface: Username and password do not match any user in this service"
 	
+		
+	# Further tests:
+	# Logout
+	# Add and remove items from basket
+	# Checkout
+	# Form validation (e.g. checking out with invalid fields - possibly testable in CI) 
+		
