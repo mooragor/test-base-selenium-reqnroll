@@ -5,16 +5,18 @@ namespace waracle.Page;
 public class HomePage : BasePage
 {
 
+    private readonly By _burgerMenu = By.Id("react-burger-menu-btn");
+    
     public HomePage(WebDriver driver)
     {
         Driver = driver;
     }
 
-    public bool LoadedSuccessfully()
+    public bool Loaded()
     {
         try
         {
-            Driver.FindElement(By.Id("react-burger-menu-btn"));
+            Driver.FindElement(_burgerMenu);
             // and whatever other elements you want to verify
         }
         catch (NoSuchElementException)

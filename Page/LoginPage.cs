@@ -1,10 +1,15 @@
-﻿using OpenQA.Selenium;
+﻿using System.Linq;
+using OpenQA.Selenium;
 using waracle.Support;
 
 namespace waracle.Page;
 
 public class LoginPage : BasePage
 {
+    private readonly By _userField = By.Id("user-name");
+    private readonly By _passwordField = By.Id("password");
+    private readonly By _loginButton = By.Id("login-button");
+    
     public LoginPage(WebDriver driver)
     {
         Driver = driver;
@@ -14,20 +19,42 @@ public class LoginPage : BasePage
         Driver.Navigate().GoToUrl(Test.Env[Test.BaseUrl]);
     }
 
-    public void setUsername(string username)
+    public void SetUsername(string username)
     {
-        Driver.FindElement(By.Id("user-name")).SendKeys(username);
+        Driver.FindElement(_userField).SendKeys(username);
     }
     
-    public void setPassword(string password)
+    public void SetPassword(string password)
     {
-        Driver.FindElement(By.Id("password")).SendKeys(password);
+        Driver.FindElement(_passwordField).SendKeys(password);
     }
 
-    public void clickLogin()
+    public void ClickLogin()
     {
-        Driver.FindElement(By.Id("login-button")).Click();
+        Driver.FindElement(_loginButton).Click();
     }
+
+    public bool HasError(string text)
+    {
+        var errors = Driver.FindElements(By.CssSelector("h3[data-test=\"error\"]"));
+        return errors.Any(x => x.Text.Contains(text));
+    }
+    
+    public bool Loaded()
+    {
+        try
+        {
+            Driver.FindElement(_userField);
+            Driver.FindElement(_passwordField);
+            Driver.FindElement(_loginButton);
+            // and whatever other elements you want to verify
+        }
+        catch (NoSuchElementException)
+        {
+            return false;
+        }
+        return true;
+    }    
 }
 
 
