@@ -1,29 +1,18 @@
 ﻿using OpenQA.Selenium;
 
-namespace waracle.Page;
+namespace mphillips.Page;
 
 public class HomePage : BasePage
 {
 
-    private readonly By _burgerMenu = By.Id("react-burger-menu-btn");
-    
     public HomePage(WebDriver driver)
     {
         Driver = driver;
     }
 
-    public bool Loaded()
+    public bool OnPage()
     {
-        try
-        {
-            Driver.FindElement(_burgerMenu);
-            // and whatever other elements you want to verify
-        }
-        catch (NoSuchElementException)
-        {
-            return false;
-        }
-        return true;
+        // Logic to check the page has loaded
+        return false;
     }
-    
 }

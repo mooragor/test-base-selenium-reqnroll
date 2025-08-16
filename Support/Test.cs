@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using OpenQA.Selenium;
 
-namespace waracle.Support;
+namespace mphillips.Support;
 
 public static class Test
 {

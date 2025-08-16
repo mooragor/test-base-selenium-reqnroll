@@ -1,6 +1,6 @@
 ﻿using OpenQA.Selenium;
 
-namespace waracle.Page;
+namespace mphillips.Page;
 
 public class BasePage
 {

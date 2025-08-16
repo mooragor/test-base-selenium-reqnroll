@@ -1,10 +1,9 @@
-﻿using System.Threading;
-using Reqnroll;
+﻿using Reqnroll;
 using Microsoft.Extensions.Configuration;
 using OpenQA.Selenium.Chrome;
-using waracle.StepDefinitions;
+using mphillips.StepDefinitions;
 
-namespace waracle.Support;
+namespace mphillips.Support;
 
 [Binding]
 public class Hooks

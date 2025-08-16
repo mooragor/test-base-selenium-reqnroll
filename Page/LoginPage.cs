@@ -1,14 +1,16 @@
-﻿using System.Linq;
+﻿using System;
+using System.Linq;
+using mphillips.Support;
 using OpenQA.Selenium;
-using waracle.Support;
 
-namespace waracle.Page;
+namespace mphillips.Page;
 
 public class LoginPage : BasePage
 {
-    private readonly By _userField = By.Id("user-name");
+    private readonly By _userField = By.Id("username");
     private readonly By _passwordField = By.Id("password");
-    private readonly By _loginButton = By.Id("login-button");
+    private readonly By _loginButton = By.Id("submit");
+    private readonly By _errorMessages = By.CssSelector(".note--error li");
     
     public LoginPage(WebDriver driver)
     {
@@ -36,25 +38,28 @@ public class LoginPage : BasePage
 
     public bool HasError(string text)
     {
-        var errors = Driver.FindElements(By.CssSelector("h3[data-test=\"error\"]"));
+        var errors = Driver.FindElements(_errorMessages);
         return errors.Any(x => x.Text.Contains(text));
     }
     
-    public bool Loaded()
+    public bool OnPage()
     {
         try
         {
+            // Logic to check the page has loaded
+            Driver.FindElement(_loginButton);
             Driver.FindElement(_userField);
             Driver.FindElement(_passwordField);
-            Driver.FindElement(_loginButton);
-            // and whatever other elements you want to verify
         }
-        catch (NoSuchElementException)
+        catch (Exception e)
         {
+            Console.WriteLine(e);
             return false;
         }
+
         return true;
-    }    
+    }
+
 }
 
 

@@ -1,8 +1,8 @@
 using NUnit.Framework;
 using Reqnroll;
-using waracle.Support;
+using mphillips.Support;
 
-namespace waracle.StepDefinitions;
+namespace mphillips.StepDefinitions;
 
 [Binding]
 public class StepDefinitions : StepDefinitionsBase
@@ -28,14 +28,14 @@ public class StepDefinitions : StepDefinitionsBase
     public void ValidateHomePageLoaded()
     {
         // check URL and page content?
-        Assert.That(HomePage().Loaded(), Is.True);
+        Assert.That(HomePage().OnPage(), Is.True);
     }
 
     [StepDefinition("I am on the login page")]
     public void ValidateOnLoginPage()
     {
         // check URL and page content?
-        Assert.That(LoginPage().Loaded());
+        Assert.That(LoginPage().OnPage(), Is.True);
     }
 
     [StepDefinition("I can see the error message {string}")]

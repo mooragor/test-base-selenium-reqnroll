@@ -1,8 +1,8 @@
-﻿using OpenQA.Selenium;
-using waracle.Page;
-using waracle.Support;
+﻿using mphillips.Page;
+using OpenQA.Selenium;
+using mphillips.Support;
 
-namespace waracle.StepDefinitions;
+namespace mphillips.StepDefinitions;
 
 public class StepDefinitionsBase
 {
