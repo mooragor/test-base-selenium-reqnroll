@@ -18,7 +18,7 @@ public class LoginPage : BasePage
     }
     public void NavigateTo()
     {
-        Driver.Navigate().GoToUrl(Test.Env[Test.BaseUrl]);
+        Driver.Navigate().GoToUrl(Test.Env[Test.BASE_URL]);
     }
 
     public void SetUsername(string username)

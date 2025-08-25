@@ -8,12 +8,6 @@ namespace mphillips.StepDefinitions;
 public class StepDefinitions : StepDefinitionsBase
 {
 
-    [StepDefinition("I log in with {string}")]
-    public void LoginToSite(string user)
-    {
-        LoginToSiteWithPassword(user, Test.Env[Test.Password]);
-    }
-    
     [StepDefinition("I log in with {string} using password {string}")]
     public void LoginToSiteWithPassword(string user, string password)
     {
